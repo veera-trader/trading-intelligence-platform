@@ -4,18 +4,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trading Intelligence Platform</title>
+<title>Trading Personal AI</title>
 
 <style>
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  background: #0b0e14;
-  color: #ffffff;
+  background: #0b1019;
+  color: #f1f5f9;
   font-family: Arial, sans-serif;
   padding: 18px;
 }
@@ -24,98 +24,106 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 0;
-  border-bottom: 1px solid #252b38;
+  border-bottom: 1px solid #293344;
+  padding-bottom: 18px;
 }
 
 .logo {
-  color: #16c784;
-  font-size: 21px;
+  color: #21d49a;
+  font-size: 20px;
   font-weight: bold;
 }
 
 .status {
+  font-size: 11px;
   color: #f0b90b;
-  font-size: 12px;
 }
 
 h2 {
-  margin: 25px 0 15px;
+  margin: 25px 0 8px;
+}
+
+.subtitle {
+  color: #9aa7ba;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .card {
-  background: #151b26;
-  border: 1px solid #252d3a;
+  background: #151e2c;
+  border: 1px solid #29374b;
   border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 15px;
+  padding: 17px;
+  margin-top: 18px;
 }
 
-.label {
-  color: #929bad;
+.card h3 {
+  font-size: 16px;
+  margin-bottom: 13px;
+}
+
+input {
+  width: 100%;
+  background: #0c1420;
+  border: 1px solid #35445a;
+  padding: 14px;
+  border-radius: 8px;
+  color: white;
+  outline: none;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+button {
+  background: #16c784;
+  color: #06150e;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 16px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+}
+
+.secondary {
+  background: #253348;
+  color: white;
+  margin-top: 10px;
+}
+
+.result {
+  margin-top: 14px;
+  padding: 13px;
+  background: #0c1420;
+  border-radius: 8px;
   font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
 }
 
-.price {
-  font-size: 28px;
-  margin-top: 12px;
+.muted {
+  color: #9aa7ba;
+  font-size: 12px;
+  line-height: 1.7;
 }
 
 .green {
   color: #16c784;
 }
 
-.red {
-  color: #ea3943;
-}
-
-.assets {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-button {
-  background: #202938;
-  border: 1px solid #303b4d;
-  color: white;
+.queue-item {
   padding: 12px;
+  background: #0c1420;
   border-radius: 8px;
-  cursor: pointer;
-}
-
-button.active {
-  background: #16a879;
-}
-
-.timeframes {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 15px 0;
-}
-
-.chart {
-  width: 100%;
-  height: 180px;
-  background: #101722;
-  border-radius: 8px;
-  padding: 10px;
-}
-
-.signal {
-  text-align: center;
-  padding: 20px;
-  color: #f0b90b;
-  font-size: 18px;
-  font-weight: bold;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
 }
 
 footer {
-  color: #778195;
+  color: #68758a;
   text-align: center;
-  font-size: 12px;
-  padding: 20px 0;
+  font-size: 11px;
+  margin: 25px 0;
 }
 </style>
 </head>
@@ -123,93 +131,205 @@ footer {
 <body>
 
 <header>
-  <div class="logo">T.I. PLATFORM</div>
-  <div class="status">● DEMO MODE</div>
+  <div class="logo">TPAI</div>
+  <div class="status">● DEVELOPMENT</div>
 </header>
 
-<h2>Market Dashboard</h2>
+<h2>Trading Personal AI</h2>
+
+<p class="subtitle">
+Your personal trading education knowledge system.
+Import videos, organize knowledge and build your AI library.
+</p>
 
 <div class="card">
-  <div class="label">Selected Asset</div>
-  <h3 id="asset">EUR/USD</h3>
-  <div class="price">--</div>
-  <div class="label">Live data not connected</div>
-</div>
+  <h3>📚 YouTube Knowledge Importer</h3>
 
-<h2>Market Categories</h2>
+  <p class="muted">
+    Paste a YouTube playlist URL or an individual video URL.
+  </p>
 
-<div class="assets">
-  <button onclick="selectAsset('Forex')">Forex</button>
-  <button onclick="selectAsset('Metals')">Metals</button>
-  <button onclick="selectAsset('Commodities')">Commodities</button>
-  <button onclick="selectAsset('Stocks')">Stocks</button>
-  <button onclick="selectAsset('Indices')">Indices</button>
-  <button onclick="selectAsset('Crypto')">Crypto</button>
-  <button onclick="selectAsset('OTC')">OTC</button>
-  <button onclick="selectAsset('Non-OTC')">Non-OTC</button>
-</div>
+  <input
+    id="youtubeURL"
+    type="url"
+    placeholder="Paste YouTube URL here..."
+  >
 
-<h2>Candlestick Chart</h2>
+  <button onclick="importURL()">
+    Identify & Add to Queue
+  </button>
 
-<div class="card">
-  <div class="timeframes">
-    <button class="active" onclick="setTime('1m',this)">1m</button>
-    <button onclick="setTime('5m',this)">5m</button>
-    <button onclick="setTime('15m',this)">15m</button>
-    <button onclick="setTime('30m',this)">30m</button>
-    <button onclick="setTime('1h',this)">1h</button>
-    <button onclick="setTime('4h',this)">4h</button>
-    <button onclick="setTime('1d',this)">1d</button>
-  </div>
-
-  <div class="chart">
-    <div id="chartMessage" style="color:#929bad;text-align:center;padding-top:55px">
-      Waiting for verified OHLC data...
-    </div>
+  <div id="result" class="result">
+    Waiting for a YouTube URL...
   </div>
 </div>
 
-<h2>Analysis Panel</h2>
+<div class="card">
+  <h3>🧠 Knowledge Library</h3>
+
+  <p class="muted">
+    Imported links will appear in your processing queue.
+    Video transcripts and visual learning will be added
+    when the backend is connected.
+  </p>
+
+  <div id="queue">
+    <p class="muted" style="margin-top:15px">
+      No videos or playlists added yet.
+    </p>
+  </div>
+</div>
 
 <div class="card">
-  <div class="signal">WAITING FOR MARKET DATA</div>
-  <p class="label" style="text-align:center">
-    No trading signal generated.
+  <h3>⚙️ Learning Engine</h3>
+
+  <p class="muted">
+    Transcript extraction: Backend pending<br><br>
+    Visual frame analysis: Backend pending<br><br>
+    Knowledge database: Backend pending<br><br>
+    AI question answering: Backend pending
   </p>
 </div>
 
-<h2>System Information</h2>
-
-<div class="card">
-  <p class="label">Market data: Not connected</p>
-  <br>
-  <p class="label">OHLC engine: Not connected</p>
-  <br>
-  <p class="label">Technical indicators: Not connected</p>
-  <br>
-  <p class="label">Signal engine: Not connected</p>
-</div>
-
 <footer>
-  Trading Intelligence Platform | Development Version 1.0
-  <br><br>
-  Demonstration interface only. No real market data.
+TRADING PERSONAL AI KNOWLEDGE SYSTEM<br>
+Educational knowledge platform
 </footer>
 
 <script>
-function selectAsset(name) {
-  document.getElementById("asset").innerText = name;
+
+const importedItems = [];
+
+function identifyYouTubeURL(input) {
+  try {
+    const url = new URL(input.trim());
+
+    let videoID = "";
+    let playlistID = "";
+
+    if (url.hostname === "youtu.be" ||
+        url.hostname.endsWith(".youtu.be")) {
+      videoID = url.pathname.split("/")[1] || "";
+    }
+
+    if (url.hostname === "youtube.com" ||
+        url.hostname.endsWith(".youtube.com") ||
+        url.hostname === "m.youtube.com") {
+
+      videoID = url.searchParams.get("v") || "";
+      playlistID = url.searchParams.get("list") || "";
+
+      const match = url.pathname.match(
+        /^\/(?:shorts|embed)\/([^/?]+)/
+      );
+
+      if (!videoID && match) {
+        videoID = match[1];
+      }
+    }
+
+    const validVideo = /^[A-Za-z0-9_-]{11}$/.test(videoID);
+    const validPlaylist = /^[A-Za-z0-9_-]{10,}$/.test(playlistID);
+
+    if (validVideo && validPlaylist) {
+      return {
+        type: "video",
+        id: videoID,
+        playlist: playlistID
+      };
+    }
+
+    if (validVideo) {
+      return {
+        type: "video",
+        id: videoID
+      };
+    }
+
+    if (validPlaylist) {
+      return {
+        type: "playlist",
+        id: playlistID
+      };
+    }
+
+    return null;
+
+  } catch (error) {
+    return null;
+  }
 }
 
-function setTime(time, button) {
-  document.querySelectorAll(".timeframes button")
-    .forEach(b => b.classList.remove("active"));
+function importURL() {
+  const input = document.getElementById("youtubeURL");
+  const result = document.getElementById("result");
 
-  button.classList.add("active");
+  const link = input.value.trim();
 
-  document.getElementById("chartMessage").innerText =
-    "Waiting for verified " + time + " OHLC data...";
+  if (!link) {
+    result.textContent = "Please enter a YouTube URL.";
+    return;
+  }
+
+  const identified = identifyYouTubeURL(link);
+
+  if (!identified) {
+    result.textContent =
+      "Invalid or unsupported YouTube URL. Please check the link.";
+    return;
+  }
+
+  const duplicate = importedItems.some(item =>
+    item.type === identified.type &&
+    item.id === identified.id
+  );
+
+  if (duplicate) {
+    result.textContent = "This item is already in the queue.";
+    return;
+  }
+
+  importedItems.push({
+    ...identified,
+    url: link
+  });
+
+  result.innerHTML =
+    '<span class="green">Successfully identified!</span><br>' +
+    'Type: ' + identified.type.toUpperCase() + '<br>' +
+    'ID: ' + identified.id + '<br>' +
+    'Status: Waiting for backend processing';
+
+  input.value = "";
+
+  updateQueue();
 }
+
+function updateQueue() {
+  const queue = document.getElementById("queue");
+
+  queue.innerHTML = "";
+
+  importedItems.forEach((item, index) => {
+    const div = document.createElement("div");
+    div.className = "queue-item";
+
+    const title = document.createElement("strong");
+    title.textContent =
+      (index + 1) + ". " + item.type.toUpperCase();
+
+    const details = document.createElement("p");
+    details.className = "muted";
+    details.textContent =
+      "ID: " + item.id + " | Awaiting backend";
+
+    div.appendChild(title);
+    div.appendChild(details);
+
+    queue.appendChild(div);
+  });
+}
+
 </script>
 
 </body>
